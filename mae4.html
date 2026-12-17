@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <!-- The picture shown when a book is added to an iPad's home screen: the bookshelf's own
+         (tools/site/icon.py makes it). -->
+    <link rel="apple-touch-icon" href="./assets/icon-180-Be2XEBJw.png" />
+    <link rel="icon" type="image/png" href="./assets/icon-180-Be2XEBJw.png" />
+    <title>Mae Goes to the Sea</title>
+    <style>:root{--ink:#2b3a2e;--soft:#5c6b5e;--red:#c9463b;--yellow:#f4c430}html,body{touch-action:none;height:100%;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:radial-gradient(90% 70% at 72% 22%,#fffdf6 0%,#fffdf600 70%),linear-gradient(200deg,#f7f1df 0%,#ece9d2 55%,#dfe6cf 100%);margin:0;font-family:ui-rounded,SF Pro Rounded,Nunito,Avenir Next,system-ui,sans-serif;overflow:hidden}#stage{cursor:grab;opacity:0;width:100%;height:100%;transition:opacity 1.4s;display:block}#stage.pulling{cursor:grabbing}body.ready #stage{opacity:1}#loading{color:var(--soft);pointer-events:none;place-items:center;font-size:18px;font-weight:600;transition:opacity .6s;display:grid;position:fixed;inset:0}body.ready #loading{opacity:0}button,.home{font:inherit;color:var(--ink);cursor:pointer;white-space:nowrap;touch-action:manipulation;background:#ffffffe6;border:0;border-radius:999px;font-weight:700;transition:transform .16s,background .18s,opacity .3s;box-shadow:0 1px 2px #4a3a1c29,0 6px 18px #4a3a1c1f}.round{place-items:center;width:56px;height:56px;padding:0;display:grid}.round svg{fill:none;stroke:currentColor;stroke-width:2.4px;stroke-linecap:round;stroke-linejoin:round;width:30px;height:30px}.turn{width:64px;height:64px}.turn svg{stroke-width:3px;width:34px;height:34px}button:hover:not(:disabled),.home:hover{background:#fff}button:active:not(:disabled),.home:active{transform:scale(.92)}button:disabled{opacity:.3;cursor:default}button:focus-visible,.home:focus-visible{outline:3px solid var(--red);outline-offset:3px}button[aria-pressed=true]{background:var(--yellow)}#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on,#view[aria-pressed=true] .closer,#view[aria-pressed=false] .wider{display:none}.home{left:max(14px, env(safe-area-inset-left));top:max(14px, env(safe-area-inset-top));position:fixed}.tools{right:max(14px, env(safe-area-inset-right));top:max(14px, env(safe-area-inset-top));gap:10px;display:flex;position:fixed}.bar{left:0;right:0;bottom:max(18px, env(safe-area-inset-bottom));pointer-events:none;justify-content:center;align-items:center;gap:14px;display:flex;position:fixed}.bar>*{pointer-events:auto}.home,.tools,.bar{opacity:0;transition:opacity .8s .6s}.home{transition:opacity .8s .6s,transform .16s,background .18s}body.ready .home,body.ready .tools,body.ready .bar{opacity:1}#place{text-align:center;min-width:120px;color:var(--soft);font-size:16px;font-weight:700}#again{min-height:56px;padding:0 26px;font-size:18px}#hint{left:50%;bottom:calc(max(18px, env(safe-area-inset-bottom)) + 82px);color:var(--soft);text-align:center;pointer-events:none;opacity:0;background:#ffffffdb;border-radius:999px;width:max-content;max-width:calc(100vw - 48px);margin:0;padding:10px 20px;font-size:16px;font-weight:700;transition:opacity .8s;position:fixed;transform:translate(-50%)}body.ready #hint{opacity:1;transition-delay:1.2s}body.ready #hint.gone{opacity:0;transition-delay:0s}@media (orientation:landscape){body.one-page .tools{flex-direction:column}body.one-page #place{display:none}body.one-page .turn{position:fixed;top:calc(50% - 32px)}body.one-page #back{left:max(10px, env(safe-area-inset-left))}body.one-page #next{right:max(10px, env(safe-area-inset-right))}body.one-page #hint{bottom:max(22px, env(safe-area-inset-bottom))}}.sr-only{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}</style>
+    <script type="module" crossorigin src="./assets/shelf-fVKJb6kY.js"></script>
+    <script type="module" crossorigin src="./assets/main-DMSXKsml.js"></script>
+  </head>
+  <body>
+    <canvas id="stage" aria-label="A picture book. Tap or swipe to turn the page."></canvas>
+    <p id="loading">Fetching the book…</p>
+    <p id="hint">Tap the book to open it. Then tap or swipe to go on.</p>
+
+    <a class="home round" href="./" aria-label="Back to the bookshelf">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M8 26V9h5v17M13 26V6h5v20M19.5 26l-2-15 4.6-.7 2.2 15.2" /></svg>
+    </a>
+    <div class="tools">
+      <button id="view" class="round" type="button" aria-pressed="false" aria-label="Show one page, bigger">
+        <svg class="closer" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8.5" /><path d="M20.5 20.5L27 27M14 10.5v7M10.5 14h7" /></svg>
+        <svg class="wider" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8.5" /><path d="M20.5 20.5L27 27M10.5 14h7" /></svg>
+      </button>
+      <button id="sound" class="round" type="button" aria-pressed="true" aria-label="Turn the page sounds off">
+        <svg class="on" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5v7h4.5L16 25V7l-6.5 5.5zM20.5 12a5.6 5.6 0 0 1 0 8M23.8 8.5a10.4 10.4 0 0 1 0 15" /></svg>
+        <svg class="off" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5v7h4.5L16 25V7l-6.5 5.5zM21 12.5l6 7M27 12.5l-6 7" /></svg>
+      </button>
+    </div>
+
+    <div class="bar">
+      <button id="back" class="round turn" type="button" aria-label="Go back">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19.5 7l-9 9 9 9" /></svg>
+      </button>
+      <span id="place">Cover</span>
+      <button id="next" class="round turn" type="button" aria-label="Go on">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.5 7l9 9-9 9" /></svg>
+      </button>
+      <button id="again" type="button" hidden>Read again</button>
+    </div>
+
+    <p id="spoken" class="sr-only" aria-live="polite"></p>
+    <script type="application/json" id="book">
+{
+ "faces": "/books/mae4/",
+ "items": [
+  {
+   "board": true,
+   "front": "cover-front",
+   "back": "endpaper"
+  },
+  {
+   "front": "title",
+   "back": "text-01"
+  },
+  {
+   "front": "pic-01",
+   "back": "text-02"
+  },
+  {
+   "front": "pic-02",
+   "back": "text-03"
+  },
+  {
+   "front": "pic-03",
+   "back": "text-04"
+  },
+  {
+   "front": "pic-04",
+   "back": "text-05"
+  },
+  {
+   "front": "pic-05",
+   "back": "text-06"
+  },
+  {
+   "front": "pic-06",
+   "back": "text-07"
+  },
+  {
+   "front": "pic-07",
+   "back": "text-08"
+  },
+  {
+   "front": "pic-08",
+   "back": "text-09"
+  },
+  {
+   "front": "pic-09",
+   "back": "text-10"
+  },
+  {
+   "front": "pic-10",
+   "back": "text-11"
+  },
+  {
+   "front": "pic-11",
+   "back": "text-12"
+  },
+  {
+   "front": "pic-12",
+   "back": "words"
+  },
+  {
+   "front": "activities",
+   "back": "the-end"
+  },
+  {
+   "board": true,
+   "front": "endpaper",
+   "back": "cover-back"
+  }
+ ],
+ "views": [
+  [
+   "Cover",
+   "Cover. 小梅去看海. Mae Goes to the Sea."
+  ],
+  [
+   "Title page",
+   "Title page. 小梅去看海. Mae Goes to the Sea."
+  ],
+  [
+   "Page 1",
+   "Page 1. 小鸟们说，很远的地方有大海，海上还有会漂的山。小梅每天晚上都梦见大海。可是一看见河水，她的腿就发抖。 The birds told Mae about the sea. Far, far out, they said, there were mountains that floated! Mae dreamed about it every night. But when she saw all the water in the river, her legs began to wobble. Word: 河, hé, river."
+  ],
+  [
+   "Page 2",
+   "Page 2. 朋友们给小梅造了一条船！城里的小力也来帮忙。“这是海盗船吗？”小梅问。“比海盗船酷多了！”小力说。“去看你的大海吧！”朵朵说。 Mae's friends had built her a boat! Lee had come from the city to help. “Is it a pirate boat?” asked Mae. “It's much cooler than that!” said Lee. “Go and see your sea!” said Duoduo. Word: 船, chuán, boat."
+  ],
+  [
+   "Page 3",
+   "Page 3. “按小鱼，去海底花园。”小力说，“按轮子，去沙山。按雪花，去看会漂的山。按小房子，回家。”“我好想去，”小梅说，“可是好害怕。” “Press the fish for the garden under the sea,” said Lee. “The wheel is for the sand hills. The snowflake is for the mountains that float. The little house takes you home.” “I want to go so much,” said Mae. “And I'm so scared.” Word: 海, hǎi, sea."
+  ],
+  [
+   "Page 4",
+   "Page 4. “我小时候也怕大海，”小力说，“一个浪碰到我，我就跑了！害怕没关系。我先放一个脚趾，再放一个。”“是手套让你勇敢的吗？”小梅问。“那时候我还没有手套，只有我自己。” “I used to be scared of the sea,” said Lee. “One wave touched me, and I ran! It's okay to be scared. I put one toe in. Then another.” “Did your band make you brave?” asked Mae. “I didn't have it then. It was just me.” Word: 浪, làng, wave."
+  ],
+  [
+   "Page 5",
+   "Page 5. 朵朵挂上一盏灯笼。“这是你的梦想，”她说，“下次轮到我！”“先走第一步！”艾迪说。大家一起数：“一只蹄子！两只！三只！四只！”小梅上船了！ Duoduo hung up a lantern. “This one is your dream,” she said. “Next time it's my turn!” “Take the first step!” said Addie. Everybody counted. “One hoof! Two! Three! FOUR!” Mae was in the boat! Word: 步, bù, step."
+  ],
+  [
+   "Page 6",
+   "Page 6. 小力也上了船。他们开过竹林和水田。河流进大海的地方，有一座白塔。“灯塔！”小力跳到岸上，“这一站是我的梦想。下一站，就是你的！” Lee climbed in too. They sailed past bamboo and rice fields. Where the river met the sea stood a tall white tower. “The lighthouse!” Lee hopped off. “This stop is my dream, Mae. The next one is yours!” Word: 塔, tǎ, tower."
+  ],
+  [
+   "Page 7",
+   "Page 7. 大海！哗——！一个浪碰到了小梅的蹄子，她转身就跑。“跟小力一样！”她笑了，又走了回去。一只蹄子。两只。三只。四只！她喝了一大口。“呸呸呸！好咸！” The sea! SHHHHH! A wave touched Mae's hoof, and she ran! “Just like Lee,” she laughed. Then she went back. One hoof. Two. Three. Four! She took a great big drink. “BLEH! It's salty!” Word: 咸, xián, salty."
+  ],
+  [
+   "Page 8",
+   "Page 8. 小梅按了小鱼，船底变透明了。海底真的有一座花园！一只老海龟看着小梅，吐了一个泡泡。小梅把脸伸进水里，也吐了一个泡泡。 Mae pressed the fish, and the floor of the boat turned clear. There really was a garden under the sea! An old turtle looked at Mae and blew a bubble. So Mae put her face in the water and blew one back. Word: 鱼, yú, fish."
+  ],
+  [
+   "Page 9",
+   "Page 9. 小梅按了轮子。砰砰砰砰！船底跳出四个胖轮子，船开上了沙山。一只羚羊好像在问：“你的另一只角呢？”小梅坐着滑了下去。“哇——！再来一次！” Mae pressed the wheel. Pop, pop, pop, pop! Out came four fat wheels, and up the sand hill they drove. An oryx seemed to ask, “Where's your other horn?” Down slid Mae on her bottom. “WHEEEEE! Again!” Word: 沙, shā, sand."
+  ],
+  [
+   "Page 10",
+   "Page 10. 夜里，小梅好想大家。按一下小房子，就能回家。可是，会漂的山就在前面。“我好害怕，”她说，“我也好想去看。”她把一只蹄子伸进海水里。大海一下子亮了。 That night, Mae missed everybody. One push on the little house, and she could go home. But the mountains that float were out there. “I'm so scared,” she said. “And I want to see them.” She put one hoof in the water. The whole sea lit up! Word: 夜, yè, night."
+  ],
+  [
+   "Page 11",
+   "Page 11. 小梅看见了！又白又蓝的大山，漂在海上。“是真的。”她说。这一次，她四只蹄子一起跳到冰上！啪！她趴着往前滑，一百只企鹅也趴下来，跟着她滑。 And there they were: great white and blue mountains, floating on the sea. “They're real,” whispered Mae. This time she jumped out with all four hooves at once! WHUMP! She slid on her tummy, and a hundred penguins slid after her. Word: 冰, bīng, ice."
+  ],
+  [
+   "Page 12",
+   "Page 12. 小梅回家了，带回一瓶水。“这本来是会漂的山！”“你怕不怕？”朵朵问。“怕，可是我看见了！”“下一个梦想是我的！”朵朵看看河水，“我有一点怕。”“没关系，先放一个脚趾。” Mae came home with a jar of water. “This was a mountain that floats!” “Were you scared?” asked Duoduo. “Yes. And I saw it!” “My dream is next!” Duoduo looked at the river. “I'm a bit scared.” “That's okay,” said Mae. “Start with one toe.” Word: 回, huí, to go back."
+  ],
+  [
+   "For grown-ups",
+   "For grown-ups. The words in this book, and three things to do together."
+  ],
+  [
+   "The end",
+   "完. The end."
+  ],
+  [
+   "Back cover",
+   "Back cover."
+  ]
+ ]
+}
+    </script>
+  </body>
+</html>

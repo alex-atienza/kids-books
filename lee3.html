@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <!-- The picture shown when a book is added to an iPad's home screen: the bookshelf's own
+         (tools/site/icon.py makes it). -->
+    <link rel="apple-touch-icon" href="./assets/icon-180-Be2XEBJw.png" />
+    <link rel="icon" type="image/png" href="./assets/icon-180-Be2XEBJw.png" />
+    <title>Lee and the Bots 3: The Christmas Star</title>
+    <style>:root{--ink:#2b3a2e;--soft:#5c6b5e;--red:#c9463b;--yellow:#f4c430}html,body{touch-action:none;height:100%;color:var(--ink);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:radial-gradient(90% 70% at 72% 22%,#fffdf6 0%,#fffdf600 70%),linear-gradient(200deg,#f7f1df 0%,#ece9d2 55%,#dfe6cf 100%);margin:0;font-family:ui-rounded,SF Pro Rounded,Nunito,Avenir Next,system-ui,sans-serif;overflow:hidden}#stage{cursor:grab;opacity:0;width:100%;height:100%;transition:opacity 1.4s;display:block}#stage.pulling{cursor:grabbing}body.ready #stage{opacity:1}#loading{color:var(--soft);pointer-events:none;place-items:center;font-size:18px;font-weight:600;transition:opacity .6s;display:grid;position:fixed;inset:0}body.ready #loading{opacity:0}button,.home{font:inherit;color:var(--ink);cursor:pointer;white-space:nowrap;touch-action:manipulation;background:#ffffffe6;border:0;border-radius:999px;font-weight:700;transition:transform .16s,background .18s,opacity .3s;box-shadow:0 1px 2px #4a3a1c29,0 6px 18px #4a3a1c1f}.round{place-items:center;width:56px;height:56px;padding:0;display:grid}.round svg{fill:none;stroke:currentColor;stroke-width:2.4px;stroke-linecap:round;stroke-linejoin:round;width:30px;height:30px}.turn{width:64px;height:64px}.turn svg{stroke-width:3px;width:34px;height:34px}button:hover:not(:disabled),.home:hover{background:#fff}button:active:not(:disabled),.home:active{transform:scale(.92)}button:disabled{opacity:.3;cursor:default}button:focus-visible,.home:focus-visible{outline:3px solid var(--red);outline-offset:3px}button[aria-pressed=true]{background:var(--yellow)}#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on,#view[aria-pressed=true] .closer,#view[aria-pressed=false] .wider{display:none}.home{left:max(14px, env(safe-area-inset-left));top:max(14px, env(safe-area-inset-top));position:fixed}.tools{right:max(14px, env(safe-area-inset-right));top:max(14px, env(safe-area-inset-top));gap:10px;display:flex;position:fixed}.bar{left:0;right:0;bottom:max(18px, env(safe-area-inset-bottom));pointer-events:none;justify-content:center;align-items:center;gap:14px;display:flex;position:fixed}.bar>*{pointer-events:auto}.home,.tools,.bar{opacity:0;transition:opacity .8s .6s}.home{transition:opacity .8s .6s,transform .16s,background .18s}body.ready .home,body.ready .tools,body.ready .bar{opacity:1}#place{text-align:center;min-width:120px;color:var(--soft);font-size:16px;font-weight:700}#again{min-height:56px;padding:0 26px;font-size:18px}#hint{left:50%;bottom:calc(max(18px, env(safe-area-inset-bottom)) + 82px);color:var(--soft);text-align:center;pointer-events:none;opacity:0;background:#ffffffdb;border-radius:999px;width:max-content;max-width:calc(100vw - 48px);margin:0;padding:10px 20px;font-size:16px;font-weight:700;transition:opacity .8s;position:fixed;transform:translate(-50%)}body.ready #hint{opacity:1;transition-delay:1.2s}body.ready #hint.gone{opacity:0;transition-delay:0s}@media (orientation:landscape){body.one-page .tools{flex-direction:column}body.one-page #place{display:none}body.one-page .turn{position:fixed;top:calc(50% - 32px)}body.one-page #back{left:max(10px, env(safe-area-inset-left))}body.one-page #next{right:max(10px, env(safe-area-inset-right))}body.one-page #hint{bottom:max(22px, env(safe-area-inset-bottom))}}.sr-only{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}</style>
+    <script type="module" crossorigin src="./assets/shelf-fVKJb6kY.js"></script>
+    <script type="module" crossorigin src="./assets/main-DMSXKsml.js"></script>
+  </head>
+  <body>
+    <canvas id="stage" aria-label="A picture book. Tap or swipe to turn the page."></canvas>
+    <p id="loading">Fetching the book…</p>
+    <p id="hint">Tap the book to open it. Then tap or swipe to go on.</p>
+
+    <a class="home round" href="./" aria-label="Back to the bookshelf">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M8 26V9h5v17M13 26V6h5v20M19.5 26l-2-15 4.6-.7 2.2 15.2" /></svg>
+    </a>
+    <div class="tools">
+      <button id="view" class="round" type="button" aria-pressed="false" aria-label="Show one page, bigger">
+        <svg class="closer" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8.5" /><path d="M20.5 20.5L27 27M14 10.5v7M10.5 14h7" /></svg>
+        <svg class="wider" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8.5" /><path d="M20.5 20.5L27 27M10.5 14h7" /></svg>
+      </button>
+      <button id="sound" class="round" type="button" aria-pressed="true" aria-label="Turn the page sounds off">
+        <svg class="on" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5v7h4.5L16 25V7l-6.5 5.5zM20.5 12a5.6 5.6 0 0 1 0 8M23.8 8.5a10.4 10.4 0 0 1 0 15" /></svg>
+        <svg class="off" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12.5v7h4.5L16 25V7l-6.5 5.5zM21 12.5l6 7M27 12.5l-6 7" /></svg>
+      </button>
+    </div>
+
+    <div class="bar">
+      <button id="back" class="round turn" type="button" aria-label="Go back">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19.5 7l-9 9 9 9" /></svg>
+      </button>
+      <span id="place">Cover</span>
+      <button id="next" class="round turn" type="button" aria-label="Go on">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12.5 7l9 9-9 9" /></svg>
+      </button>
+      <button id="again" type="button" hidden>Read again</button>
+    </div>
+
+    <p id="spoken" class="sr-only" aria-live="polite"></p>
+    <script type="application/json" id="book">
+{
+ "faces": "/books/lee3/",
+ "items": [
+  {
+   "board": true,
+   "front": "cover-front",
+   "back": "endpaper"
+  },
+  {
+   "front": "title",
+   "back": "text-01"
+  },
+  {
+   "front": "pic-01",
+   "back": "text-02"
+  },
+  {
+   "front": "pic-02",
+   "back": "text-03"
+  },
+  {
+   "front": "pic-03",
+   "back": "text-04"
+  },
+  {
+   "front": "pic-04",
+   "back": "text-05"
+  },
+  {
+   "front": "pic-05",
+   "back": "text-06"
+  },
+  {
+   "front": "pic-06",
+   "back": "text-07"
+  },
+  {
+   "front": "pic-07",
+   "back": "text-08"
+  },
+  {
+   "front": "pic-08",
+   "back": "text-09"
+  },
+  {
+   "front": "pic-09",
+   "back": "text-10"
+  },
+  {
+   "front": "pic-10",
+   "back": "text-11"
+  },
+  {
+   "front": "pic-11",
+   "back": "text-12"
+  },
+  {
+   "front": "pic-12",
+   "back": "words"
+  },
+  {
+   "front": "activities",
+   "back": "the-end"
+  },
+  {
+   "board": true,
+   "front": "endpaper",
+   "back": "cover-back"
+  }
+ ],
+ "views": [
+  [
+   "Cover",
+   "Cover. 小力和机器人 3：圣诞星. Lee and the Bots · Book 3: The Christmas Star."
+  ],
+  [
+   "Title page",
+   "Title page. 小力和机器人 3：圣诞星. Lee and the Bots · Book 3: The Christmas Star."
+  ],
+  [
+   "Page 1",
+   "Page 1. 圣诞节快到了，街上挂满了星星灯。玩具店的橱窗里，站着机器人“星星巨人”。“我存了一年的硬币，”小力说，“明天就带他回家！”“他连话都不会说。”闪电哼了一声。 It was almost Christmas, and star lanterns hung all along the street. In the toy shop window stood a robot called Star Giant. “I've saved my coins for a whole year,” said Lee. “Tomorrow he comes home with me!” “He can't even talk,” sniffed Bolt. Word: 星, xīng, star."
+  ],
+  [
+   "Page 2",
+   "Page 2. 晚上，小力把存钱罐里的硬币倒出来，数了数。够了！姥姥在旁边做一盏星星灯。“星星灯是做什么用的？”小力问。“窗口挂一颗星，”姥姥说，“就是说：这里有光，请进来。” That night, Lee tipped out his jar and counted his coins. Enough! Beside him, Lau Lau was making a star lantern. “What is the star for?” asked Lee. “A star in the window says: there is light here, come in,” said Lau Lau. Word: 钱, qián, money."
+  ],
+  [
+   "Page 3",
+   "Page 3. 小力的手套闪起蓝光，带他来到一个黑黑的大厅。家还没修好的邻居们，都住在这里。“今年我们不过圣诞节，”大壮抱着篮球说，“谁在乎。”可是，他一直看着对面的星星灯。 Lee's band blinked blue and led him to a dark hall. Neighbours were living here until their homes were mended. “We're not having Christmas this year,” said Max, hugging his basketball. “Who cares.” But he kept looking at the star lanterns across the road. Word: 家, jiā, home."
+  ],
+  [
+   "Page 4",
+   "Page 4. “我们送大厅一个圣诞节！”小力说。快刀用旧报纸切星星。轰轰也折了一颗，却压扁了。“我这双手啊。”他叹了口气。旧彩灯不亮，纸也不够。大家看着那罐硬币。 “Let's give the hall a Christmas!” said Lee. Slice cut stars out of old newspaper. Smash folded one too, and squashed it flat. “These hands,” he sighed. The old lights would not light, and there wasn't enough paper. Everyone looked at the jar of coins. Word: 纸, zhǐ, paper."
+  ],
+  [
+   "Page 5",
+   "Page 5. 早上，小力抱着存钱罐，看着橱窗里的星星巨人。“我存了整整一年，”他小声说，“这不公平。”手套上的光暗了。“没有人说你一定要送，”小豆说，“所以，它才叫礼物。” In the morning, Lee hugged his jar and looked at Star Giant in the window. “I saved for a whole year,” he whispered. “It isn't fair.” The light on his band went dim. “Nobody says you have to,” said Pip. “That is what makes it a gift.” Word: 礼, lǐ, gift (礼物 lǐwù)."
+  ],
+  [
+   "Page 6",
+   "Page 6. 小力又看了星星巨人一眼。然后，他走进隔壁小店，用所有的硬币买了彩灯、纸和橘子。手套亮了，是从来没见过的金色！“红色是勇敢，蓝色是在一起，”小豆说，“金色是给。” Lee looked at Star Giant one more time. Then he went next door and spent every coin on lights, paper and oranges. His band lit up in a colour he had never seen: gold! “Red is for brave, blue is for together,” said Pip. “Gold is for giving.” Word: 给, gěi, to give."
+  ],
+  [
+   "Page 7",
+   "Page 7. 平安夜，大家睡着了，机器人们开始干活。闪电拉彩灯，小豆挂星星，大盾运橘子，一次运六个。唰，唰！快刀又切了一百颗。小力系着星星，轻得像一只小老鼠。 On Christmas Eve, when everyone was asleep, the Bots went to work. Bolt pulled the lights. Pip hung the stars. Block carried oranges, six at a time. Swish, swish! Slice cut a hundred more. And Lee tied on stars, as quiet as a mouse. Word: 挂, guà, to hang."
+  ],
+  [
+   "Page 8",
+   "Page 8. 可是，硬币不够买圣诞树。轰轰看看自己的大手，站得笔直：“我来当圣诞树！”大家给他绕上彩灯。小力拿来了家里的星星灯。“这双手，”轰轰说，“举得起一颗星星。” But there were no coins left for a tree. Smash looked at his big hands and stood up very straight. “I'll be the tree!” They wound the lights around him, and Lee fetched the star from his own window. “These hands,” said Smash, “can hold a star.” Word: 树, shù, tree."
+  ],
+  [
+   "Page 9",
+   "Page 9. 半夜，邻居们打开门，都笑了。“星星掉下来了！”一个小女孩喊。楼顶上，闪电问：“不告诉他们是你做的吗？”小力看看金色的手套。“不用，”他说，“它一样会亮。” At midnight the neighbours opened the door and laughed. “The stars came down!” cried a little girl. On the roof, Bolt asked, “Won't you tell them it was you?” Lee looked at his golden band. “No,” he said. “It glows just the same.” Word: 亮, liàng, bright."
+  ],
+  [
+   "Page 10",
+   "Page 10. 可是，大壮认出了圣诞树的大脚。他爬上楼顶：“为什么？我踩坏过你的粉笔城市。”“每个人都应该过圣诞节。”小力说。大壮把篮球递给他：“一起玩吗？我早就该请你了。” But Max knew the tree's big orange feet. He climbed up to the roof. “Why?” he asked. “I wrecked your chalk city.” “Everybody should have a Christmas,” said Lee. Max held out his basketball. “Want to play? I should have asked you a long time ago.” Word: 玩, wán, to play."
+  ],
+  [
+   "Page 11",
+   "Page 11. 圣诞节早上，窗台上有一份用报纸包的礼物。里面是机器人们用瓶盖、螺丝和弹簧做的小机器人。“他不是星星巨人。”闪电说。“不是，”小力说，“他更好。全世界只有这一个。” On Christmas morning there was a present on the windowsill, wrapped in newspaper. Inside was a tiny robot the Bots had made from bottle caps, screws and a spring. “He's not Star Giant,” said Bolt. “No,” said Lee. “He's better. He's the only one in the world.” Word: 包, bāo, to wrap."
+  ],
+  [
+   "Page 12",
+   "Page 12. 晚上，小力和姥姥在窗口挂了一颗新的星星。整座城市的窗户里，星星都亮着。这时候，公园的地底下传来一个声音。咚。咚。咚。“这个敲门声，”轰轰举着星星说，“我认识。” That evening, Lee and Lau Lau hung a new star in the window. All across the city, other stars were shining back. Then, from deep under the park, came a sound. Knock. Knock. Knock. “I know that knock,” said Smash, still holding up his star. Word: 窗, chuāng, window."
+  ],
+  [
+   "For grown-ups",
+   "For grown-ups. The words in this book, and three things to do together."
+  ],
+  [
+   "The end",
+   "完. The end."
+  ],
+  [
+   "Back cover",
+   "Back cover."
+  ]
+ ]
+}
+    </script>
+  </body>
+</html>
